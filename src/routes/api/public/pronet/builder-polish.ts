@@ -15,11 +15,12 @@ export const Route = createFileRoute("/api/public/pronet/builder-polish")({
       POST: async ({ request }) => {
         const { pronetJson, pronetIdentity } = await import("@/lib/pronet-public.server");
         try {
-          const body = inputSchema.parse(await request.json());
           const { clientIp, enforcePolicy } = await import("@/lib/rate-limit.server");
           const ip = clientIp(request);
+          // Limit before parsing: malformed floods must hit the same wall as real work.
           await enforcePolicy("resume_builder_global", "site");
           await enforcePolicy("resume_builder", ip);
+          const body = inputSchema.parse(await request.json());
 
           // Same first-run upgrade as gotaofferr.com's builder: strong models once per person.
           const id = await pronetIdentity(request, body.deviceId);
@@ -45,6 +46,19 @@ export const Route = createFileRoute("/api/public/pronet/builder-polish")({
           }
           return pronetJson(request, polished);
         } catch (error) {
+          if ((error as { rateLimited?: boolean })?.rateLimited) {
+            return pronetJson(request, { error: (error as Error).message }, 429);
+          }
+          if (error instanceof z.ZodError) {
+            return pronetJson(
+              request,
+              {
+                error: "Invalid request. Send a resume draft and a deviceId of at least 6 characters.",
+                fields: error.issues.map((i) => ({ path: i.path.join("."), message: i.message })),
+              },
+              400,
+            );
+          }
           const { safeErrorMessage } = await import("@/lib/safe-error.server");
           return pronetJson(request, { error: safeErrorMessage("pronet.builderPolish", error, "Could not polish the resume. Please try again.") });
         }
