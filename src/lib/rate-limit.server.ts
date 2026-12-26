@@ -34,10 +34,15 @@ function retryAfter(start: Date, windowSeconds: number): number {
   return Math.max(1, Math.ceil((start.getTime() + windowSeconds * 1000 - Date.now()) / 1000));
 }
 
+/** Counters are namespaced per environment, so a sandbox flood never cools off live traffic. */
+function envPrefix(): string {
+  return import.meta.env.VITE_PAYMENTS_ENV === 'sandbox' ? 'sandbox:' : 'live:';
+}
+
 async function bump(bucket: string, identifier: string, start: Date): Promise<number> {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
   const { data, error } = await supabaseAdmin.rpc('bump_rate_limit' as any, {
-    _bucket: bucket,
+    _bucket: envPrefix() + bucket,
     _identifier: identifier.slice(0, 200),
     _window_start: start.toISOString(),
   } as any);
@@ -50,7 +55,7 @@ async function readCount(bucket: string, identifier: string, start: Date): Promi
   const { data } = await supabaseAdmin
     .from('rate_limits' as any)
     .select('count')
-    .eq('bucket', bucket)
+    .eq('bucket', envPrefix() + bucket)
     .eq('identifier', identifier.slice(0, 200))
     .eq('window_start', start.toISOString())
     .maybeSingle();
