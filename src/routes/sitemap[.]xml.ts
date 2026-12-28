@@ -7,6 +7,15 @@ import type {} from "@tanstack/react-start";
 
 const BASE_URL = "https://gotaofferr.com";
 
+/**
+ * lastmod policy: pages changed in the current release carry the release date;
+ * pages untouched since the content baseline carry the baseline date. A page
+ * with no known content change keeps the baseline rather than a fresh date, so
+ * the freshness signal stays honest.
+ */
+const RELEASE_DATE = "2026-12-28";
+const CONTENT_BASELINE = "2026-10-03";
+
 interface SitemapEntry {
   path: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
@@ -15,23 +24,24 @@ interface SitemapEntry {
 }
 
 const entries: SitemapEntry[] = [
-  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { lastmod: RELEASE_DATE, path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/tailor", lastmod: "2026-10-03", changefreq: "weekly", priority: "0.9" },
   { path: "/resume-builder", lastmod: "2026-10-03", changefreq: "weekly", priority: "0.9" },
-  { path: "/ats-resume-checker", changefreq: "monthly", priority: "0.9" },
   { path: "/ats-checker", lastmod: "2026-10-10", changefreq: "weekly", priority: "0.9" },
-  { path: "/ai-interview", changefreq: "monthly", priority: "0.7" },
-  { path: "/ai-cover-letter-generator", changefreq: "monthly", priority: "0.9" },
-  { path: "/pricing", changefreq: "monthly", priority: "0.8" },
-  { path: "/how-it-works", changefreq: "monthly", priority: "0.7" },
-  { path: "/jobs", changefreq: "weekly", priority: "0.7" },
+  { lastmod: CONTENT_BASELINE, path: "/ai-interview", changefreq: "monthly", priority: "0.7" },
+  { lastmod: CONTENT_BASELINE, path: "/ai-cover-letter-generator", changefreq: "monthly", priority: "0.9" },
+  { lastmod: CONTENT_BASELINE, path: "/pricing", changefreq: "monthly", priority: "0.8" },
+  { lastmod: CONTENT_BASELINE, path: "/how-it-works", changefreq: "monthly", priority: "0.7" },
+  { lastmod: CONTENT_BASELINE, path: "/jobs", changefreq: "weekly", priority: "0.7" },
   { path: "/faq", lastmod: "2026-10-03", changefreq: "monthly", priority: "0.6" },
-  { path: "/about", changefreq: "yearly", priority: "0.5" },
+  { lastmod: CONTENT_BASELINE, path: "/about", changefreq: "yearly", priority: "0.5" },
   { path: "/contact", lastmod: "2026-10-03", changefreq: "yearly", priority: "0.5" },
-  { path: "/privacy", changefreq: "yearly", priority: "0.3" },
-  { path: "/terms", changefreq: "yearly", priority: "0.3" },
+  { lastmod: CONTENT_BASELINE, path: "/privacy", changefreq: "yearly", priority: "0.3" },
+  { lastmod: CONTENT_BASELINE, path: "/terms", changefreq: "yearly", priority: "0.3" },
 
-  { path: "/examples/resumes", changefreq: "weekly", priority: "0.8" },
+  { lastmod: RELEASE_DATE, path: "/blog", changefreq: "weekly", priority: "0.7" },
+
+  { lastmod: CONTENT_BASELINE, path: "/examples/resumes", changefreq: "weekly", priority: "0.8" },
   { path: "/examples/cover-letters", lastmod: "2026-10-03", changefreq: "weekly", priority: "0.8" },
   {
     path: "/blog/can-ai-tailor-my-resume-to-a-job-posting",
@@ -69,7 +79,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
-            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
+            `    <lastmod>${e.lastmod ?? CONTENT_BASELINE}</lastmod>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,

@@ -1,19 +1,51 @@
+# Public marketing and app pages are open to search and AI answer engines.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /checkout
+
 User-agent: Googlebot
 Allow: /
-Disallow: /checkout/
+Disallow: /admin
+Disallow: /account
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /checkout
 
 User-agent: Bingbot
 Allow: /
-Disallow: /checkout/
+Disallow: /admin
+Disallow: /account
+Disallow: /auth
+Disallow: /reset-password
+Disallow: /checkout
 
-User-agent: Twitterbot
+# AI answer engines: allowed so the guides and product pages can be cited.
+User-agent: GPTBot
 Allow: /
 
-User-agent: facebookexternalhit
+User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: *
+User-agent: ChatGPT-User
 Allow: /
-Disallow: /checkout/
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
 
 Sitemap: https://gotaofferr.com/sitemap.xml
