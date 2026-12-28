@@ -86,9 +86,44 @@ function markdownNotFound(request: Request, response: Response): Response {
   return new Response(agentNotFoundMarkdown(pathname), { status: 404, headers });
 }
 
+const CANONICAL_HOST = "gotaofferr.com";
+
+/**
+ * One canonical URL per page: apex host, lowercase path, no trailing slash.
+ * Skips API routes, built assets and real files so only HTML pages redirect.
+ */
+function canonicalRedirect(request: Request): Response | null {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const host = url.hostname.toLowerCase();
+  const path = url.pathname;
+  if (path.startsWith("/api/") || path.startsWith("/assets/") || path.startsWith("/_")) return null;
+  const lastSegment = path.slice(path.lastIndexOf("/") + 1);
+  const looksLikeFile = lastSegment.includes(".") && !lastSegment.startsWith(".");
+  if (looksLikeFile) return null;
+
+  let targetPath = path;
+  if (targetPath.length > 1 && targetPath.endsWith("/")) targetPath = targetPath.replace(/\/+$/, "");
+  if (targetPath !== targetPath.toLowerCase()) targetPath = targetPath.toLowerCase();
+
+  const hostNeedsFix = host !== CANONICAL_HOST && host !== "localhost" && !host.startsWith("127.");
+  if (!hostNeedsFix && targetPath === path) return null;
+
+  const target = new URL(request.url);
+  if (hostNeedsFix) target.hostname = CANONICAL_HOST;
+  target.protocol = "https:";
+  target.pathname = targetPath;
+  return new Response(null, {
+    status: 301,
+    headers: { location: target.toString(), "cache-control": "public, max-age=3600" },
+  });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const redirect = canonicalRedirect(request);
+      if (redirect) return redirect;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
