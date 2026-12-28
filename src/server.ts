@@ -110,8 +110,10 @@ function canonicalRedirect(request: Request): Response | null {
   if (!hostNeedsFix && targetPath === path) return null;
 
   const target = new URL(request.url);
-  if (hostNeedsFix) target.hostname = CANONICAL_HOST;
-  target.protocol = "https:";
+  if (hostNeedsFix) {
+    target.hostname = CANONICAL_HOST;
+    target.protocol = "https:";
+  }
   target.pathname = targetPath;
   return new Response(null, {
     status: 301,
