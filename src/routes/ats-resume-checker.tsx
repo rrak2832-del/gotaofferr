@@ -58,9 +58,9 @@ export const Route = createFileRoute("/ats-resume-checker")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
-      { property: "og:url", content: "https://gotaofferr.com/ats-resume-checker" },
+      { property: "og:url", content: "https://gotaofferr.com/ats-checker" },
     ],
-    links: [{ rel: "canonical", href: "https://gotaofferr.com/ats-resume-checker" }],
+    links: [{ rel: "canonical", href: "https://gotaofferr.com/ats-checker" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -96,7 +96,7 @@ function AtsResumeChecker() {
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Button asChild size="lg">
-          <Link to="/tailor">
+          <Link to="/ats-checker">
             Check my resume free <ArrowRight className="size-4" />
           </Link>
         </Button>
@@ -161,7 +161,7 @@ function AtsResumeChecker() {
           Five free checks every month, missing keywords included on all of them.
         </p>
         <Button asChild size="lg" className="mt-6">
-          <Link to="/tailor">
+          <Link to="/ats-checker">
             Run my free ATS check <ArrowRight className="size-4" />
           </Link>
         </Button>
