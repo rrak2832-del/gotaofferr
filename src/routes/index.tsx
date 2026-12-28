@@ -1097,10 +1097,10 @@ function Index() {
                 <Sparkles className="size-3 animate-twinkle text-highlight" /> Find jobs · <span className="pill-d">Make resume from scratch · </span>Tailor resume · Apply — 5 free a month
               </span>
               <div className="hp-t-d"><NedanTitle /></div>{(
-<h1 className="i3 mt-5 hp-t-m" aria-label="The job you want. The resume it needs.">
+<h2 className="i3 mt-5 hp-t-m" aria-label="The job you want. The resume it needs.">
                 <span aria-hidden className="i3-l"><span className="i3-w">THE</span> <mark className="i3-y">JOB</mark> <span className="i3-w">YOU WANT.</span></span>
                 <span aria-hidden className="i3-l"><span className="i3-w">THE</span> <mark className="i3-y i3-y2">RESUME</mark> <span className="i3-w">IT NEEDS.</span></span>
-              </h1>
+              </h2>
 )}
             </div>
 
