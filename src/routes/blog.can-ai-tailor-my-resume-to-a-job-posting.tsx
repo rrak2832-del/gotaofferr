@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import { SITE_IMAGE, SITE_PUBLISHER } from "@/lib/seo";
+import { CONTENT_BASELINE, SITE_IMAGE, SITE_PUBLISHER } from "@/lib/seo";
 
 const URL = "https://gotaofferr.com/blog/can-ai-tailor-my-resume-to-a-job-posting";
 const TITLE = "Can AI Tailor My Resume to a Job Posting? | GotaOfferr";
@@ -49,6 +49,7 @@ export const Route = createFileRoute("/blog/can-ai-tailor-my-resume-to-a-job-pos
           image: [SITE_IMAGE],
           mainEntityOfPage: URL,
           author: { "@type": "Organization", name: "GotaOfferr" },
+          dateModified: CONTENT_BASELINE,
           publisher: SITE_PUBLISHER,
         }),
       },

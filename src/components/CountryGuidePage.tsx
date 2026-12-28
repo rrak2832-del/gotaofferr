@@ -3,7 +3,7 @@ import { ArrowRight, Check, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import type { CountryGuide } from "@/lib/country-guides";
-import { SITE_IMAGE, SITE_PUBLISHER } from "@/lib/seo";
+import { CONTENT_BASELINE, SITE_IMAGE, SITE_PUBLISHER } from "@/lib/seo";
 
 const GUIDE_LINKS = [
   { to: "/guides/india-resume-format", label: "India resume format" },
@@ -192,6 +192,7 @@ export function countryGuideHead(slug: string, guide: CountryGuide) {
           image: [SITE_IMAGE],
           mainEntityOfPage: url,
           author: { "@type": "Organization", name: "GotaOfferr" },
+          dateModified: CONTENT_BASELINE,
           publisher: SITE_PUBLISHER,
         }),
       },

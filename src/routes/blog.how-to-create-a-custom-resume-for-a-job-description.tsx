@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import { SITE_IMAGE, SITE_PUBLISHER } from "@/lib/seo";
+import { CONTENT_BASELINE, SITE_IMAGE, SITE_PUBLISHER } from "@/lib/seo";
 
 const URL =
   "https://gotaofferr.com/blog/how-to-create-a-custom-resume-for-a-job-description";
@@ -50,6 +50,7 @@ export const Route = createFileRoute("/blog/how-to-create-a-custom-resume-for-a-
           image: [SITE_IMAGE],
           mainEntityOfPage: URL,
           author: { "@type": "Organization", name: "GotaOfferr" },
+          dateModified: CONTENT_BASELINE,
           publisher: SITE_PUBLISHER,
         }),
       },
