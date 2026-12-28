@@ -874,6 +874,39 @@ user && allow ? (
           </div>
         )}
       </section>
+      <section className="mx-auto max-w-3xl px-6 pb-20">
+        <h2 className="font-display text-2xl font-semibold text-foreground">
+          How a practice run works
+        </h2>
+        <ol className="mt-6 space-y-4 text-sm text-muted-foreground">
+          <li>
+            <span className="font-semibold text-foreground">1. Add the job and your resume.</span>{" "}
+            Upload a PDF, DOCX or TXT resume, or paste it, and type the role you are applying for.
+            Coco reads the resume first, so the questions follow your own experience instead of a
+            generic script.
+          </li>
+          <li>
+            <span className="font-semibold text-foreground">2. Answer one question at a time.</span>{" "}
+            Questions come one at a time, out loud, the way an interview actually runs. You get two
+            minutes per answer, and you can skip a question you do not want to practise.
+          </li>
+          <li>
+            <span className="font-semibold text-foreground">3. Speak or type.</span> Press the mic
+            and answer out loud, which is the point of practising, or type the answer if your
+            microphone is not available or you are somewhere quiet.
+          </li>
+          <li>
+            <span className="font-semibold text-foreground">4. Read the feedback.</span> At the end
+            you get written feedback on the answers you gave, and you can download it as a PDF to
+            keep beside your resume.
+          </li>
+        </ol>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Practising out loud is the part most people skip. Reading an answer silently feels fine and
+          then falls apart when someone asks a follow-up, so the timer and the spoken answers are
+          there to make the real interview feel familiar.
+        </p>
+      </section>
       <UpgradePopup open={showUp} onClose={() => setShowUp(false)} tier={(allow?.tier ?? "free") as InterviewTier} feature="interview" />
     </main>
   );
