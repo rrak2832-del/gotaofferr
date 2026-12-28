@@ -38,7 +38,7 @@ export function SiteFooter() {
 <div className="sf-grp">
 <div className="sf-col"><h2 className="sf-h2">Product</h2><ul className="sf-list"><li><Link to="/tailor" className="sf-a"><span>Resume tailor</span></Link></li>
 <li><Link to="/resume-builder" className="sf-a"><span>Resume builder</span></Link></li>
-<li><Link to="/ats-resume-checker" className="sf-a"><span>ATS resume checker</span></Link></li>
+<li><Link to="/ats-checker" className="sf-a"><span>ATS resume checker</span></Link></li>
 <li><Link to="/ai-cover-letter-generator" className="sf-a"><span>AI cover letter generator</span></Link></li>
 <li><Link to="/jobs" search={{ alert: undefined }} className="sf-a"><span>Job finder</span></Link></li>
 <li><Link to="/how-it-works" className="sf-a"><span>How it works</span></Link></li>
@@ -50,6 +50,7 @@ export function SiteFooter() {
 <li><Link to="/terms" className="sf-a"><span>Terms &amp; conditions</span></Link></li></ul></div>
 <div className="sf-col"><h2 className="sf-h2">Guides</h2>
 <p className="sf-sub">Examples</p><ul className="sf-chips"><li><Link to="/examples/resumes" className="sf-a"><span>Resume examples</span></Link></li>
+<li><Link to="/blog" className="sf-a"><span>Guides &amp; articles</span></Link></li>
 <li><Link to="/examples/cover-letters" className="sf-a"><span>Cover letter examples</span></Link></li></ul>
 <p className="sf-sub">Resume formats by country</p><ul className="sf-chips"><li><Link to="/guides/dubai-resume-format" className="sf-a"><span>Dubai resume format</span></Link></li>
 <li><Link to="/guides/canada-resume-format" className="sf-a"><span>Canada resume format</span></Link></li>
@@ -80,6 +81,10 @@ export function SiteFooter() {
 }
 
 const SF_CSS = `
+@media(max-width:767px){
+.sf-a{min-height:44px}
+.sf-chips .sf-a{min-height:40px}
+}
 @font-face{font-family:"HPBric";src:url("/m/bric.ttf") format("truetype");font-weight:800;font-display:swap}
 @font-face{font-family:"HPInst";src:url("/m/inst.ttf") format("truetype");font-style:italic;font-display:swap}
 @font-face{font-family:"HPSyne";src:url("/m/syne2.ttf") format("truetype");font-weight:400 800;font-display:swap}
@@ -96,7 +101,7 @@ const SF_CSS = `
 .sf-col:first-child{grid-column:1/-1}
 .sf-col ul{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.45rem}
 .sf-h2{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--highlight,#ffd600);font-weight:500}
-.sf-a{position:relative;display:inline-block;font-size:.98rem;color:rgba(255,255,255,.72);transition:color .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.sf-a{position:relative;display:inline-flex;align-items:center;min-height:24px;font-size:.98rem;color:rgba(255,255,255,.72);transition:color .25s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .sf-a:hover{color:#fff;transform:translateX(8px)}
 .sf-a::before{content:"→";position:absolute;left:-1.1rem;opacity:0;color:var(--highlight,#ffd600);transition:opacity .25s}
 .sf-a:hover::before{opacity:1}
