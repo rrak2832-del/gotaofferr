@@ -1,0 +1,13 @@
+{
+  "name": "GotaOfferr",
+  "short_name": "GotaOfferr",
+  "description": "Tailor your resume to any job posting, check your ATS score and write the matching cover letter.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "/brand/logo-symbol-square.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}

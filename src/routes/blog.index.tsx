@@ -13,12 +13,14 @@ const CANONICAL = "https://gotaofferr.com/blog";
 
 const POSTS = [
   {
+    to: "/blog/can-ai-tailor-my-resume-to-a-job-posting" as const,
     slug: "can-ai-tailor-my-resume-to-a-job-posting",
     title: "Can AI tailor my resume to a job posting?",
     description:
       "How AI matches your resume to a job posting: keyword mapping, ATS parsing, rewritten bullets, and why it beats editing by hand for every application.",
   },
   {
+    to: "/blog/how-to-create-a-custom-resume-for-a-job-description" as const,
     slug: "how-to-create-a-custom-resume-for-a-job-description",
     title: "How to write a custom resume for a job description",
     description:
@@ -89,7 +91,7 @@ function BlogIndex() {
         {POSTS.map((post) => (
           <li key={post.slug}>
             <Link
-              to={`/blog/${post.slug}`}
+              to={post.to}
               className="block rounded-xl border border-border bg-card p-6 transition-colors hover:border-foreground/30"
             >
               <h2 className="font-display text-xl font-semibold text-card-foreground">

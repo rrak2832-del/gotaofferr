@@ -171,6 +171,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico?v=2", sizes: "any" },
       { rel: "icon", href: "/brand/logo-symbol-square.png?v=2", type: "image/png" },
       { rel: "apple-touch-icon", href: "/brand/logo-symbol-square.png?v=2" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { name: "theme-color", content: "#0a0a0a" },
       ...(GA_ID
         ? [
             { rel: "preconnect", href: "https://www.googletagmanager.com" },
