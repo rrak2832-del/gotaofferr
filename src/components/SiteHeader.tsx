@@ -1,7 +1,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Menu, User, X } from "lucide-react";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -22,7 +22,12 @@ const nav = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const { session, loading } = useSession();
+  // The session lives in localStorage, so the server can only render the
+  // signed-out state. Gate the session UI on mount so the first client render
+  // matches the server HTML exactly and hydration stays clean.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const { session } = useSession();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const signInTo = pathname === "/ai-interview" || pathname === "/ats-checker" ? pathname : "/tailor";
   const navigate = useNavigate();
@@ -59,7 +64,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          {!loading && session ? (
+          {mounted && session ? (
             <Button variant="ghost" size="sm" asChild>
               <Link to="/account">
                 <User className="size-4" /> Account
@@ -101,7 +106,7 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            {!loading && session ? (
+            {mounted && session ? (
               <>
                 <Button variant="outline" className="mt-2" asChild>
                   <Link to="/account" onClick={() => setOpen(false)}>
