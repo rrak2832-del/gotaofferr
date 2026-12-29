@@ -106,7 +106,9 @@ function canonicalRedirect(request: Request): Response | null {
   if (targetPath.length > 1 && targetPath.endsWith("/")) targetPath = targetPath.replace(/\/+$/, "");
   if (targetPath !== targetPath.toLowerCase()) targetPath = targetPath.toLowerCase();
 
-  const hostNeedsFix = host !== CANONICAL_HOST && host !== "localhost" && !host.startsWith("127.");
+  // Only the www alias of the live domain is redirected. Preview and workers.dev
+  // hosts must keep serving their own build, or a preview would bounce to live.
+  const hostNeedsFix = host === "www." + CANONICAL_HOST;
   if (!hostNeedsFix && targetPath === path) return null;
 
   const target = new URL(request.url);
