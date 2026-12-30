@@ -1,3 +1,4 @@
+import { AUTO_ADS_ENABLED } from "@/lib/ads";
 import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
@@ -49,7 +50,7 @@ export function AdPolicy() {
     // body nodes it did not render and throws a hydration mismatch (error #418)
     // on every page. A short delay keeps the ad and the hydration from racing.
     let timer: ReturnType<typeof setTimeout> | undefined;
-    if (allowed && client && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+    if (AUTO_ADS_ENABLED && allowed && client && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
       // AdSense appends an <ins> and an <iframe> straight into <body>. React hydrates the
       // document, so if that lands while hydration is still running React sees body nodes
       // it did not render and throws error #418. Wait for the window load event and then

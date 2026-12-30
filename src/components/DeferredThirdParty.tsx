@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 
+import { AUTO_ADS_ENABLED } from "@/lib/ads";
+
 /**
  * Loads Google Analytics and AdSense *after* the page is interactive instead of
  * in the document head. Both are async, but the browser still parses and
@@ -99,7 +101,7 @@ export function DeferredThirdParty({
 
       if (import.meta.env.PROD) loadPostHog();
 
-      if (adsenseClient) {
+      if (adsenseClient && AUTO_ADS_ENABLED) {
         // The head bootstrap sets __gtAdsSkip when a paid plan is remembered on
         // this device; double-check localStorage here so a stale flag cannot
         // turn ads back on for a paying member.

@@ -642,3 +642,20 @@
   }
 }
 
+
+/*
+ * Touch targets: the filter switch keeps its 20px pill look, but its tap area
+ * must be at least 44px on a phone. A pseudo element grows the hit box without
+ * changing what is drawn.
+ */
+.switch-hit {
+  position: relative;
+}
+.switch-hit::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: -12px;
+  bottom: -12px;
+}
