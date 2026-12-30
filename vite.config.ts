@@ -33,6 +33,9 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Custom client entry: hydrate into #app-root instead of the whole document, so
+    // third-party nodes AdSense appends to <body> cannot cause a hydration mismatch.
+    client: { entry: "client" },
   },
   // Workers AI binding for the interview voice (preview test). Plan not yet verified, so the app enforces its own hard daily cap (490).
   //

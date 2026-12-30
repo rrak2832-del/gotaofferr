@@ -267,7 +267,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        {/* The client entry hydrates this container, not the document, so nodes that
+            third-party scripts append to <body> stay outside the hydration tree. */}
+        <div id="app-root">{children}</div>
         <Scripts />
       </body>
     </html>
