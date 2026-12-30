@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import dmSansFont from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
@@ -279,6 +279,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -336,7 +338,9 @@ function RootComponent() {
         </div>
         <SiteFooter />
       </div>
-      <Toaster position="top-center" richColors />
+      {/* Sonner's <section> is not in the client's first render, so it must not be in
+          the server's either: rendering it only after mount keeps the trees equal. */}
+      {mounted ? <Toaster position="top-center" richColors /> : null}
       <DeferredThirdParty gaId={GA_ID} />
       <AdPolicy />
     </QueryClientProvider>
