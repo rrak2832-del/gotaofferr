@@ -44,13 +44,24 @@ export function AdPolicy() {
     const client =
       (import.meta.env["VITE_ADSENSE_CLIENT"] as string | undefined) ||
       (import.meta.env.PROD ? "ca-pub-9570238585409638" : undefined);
+    // Load the ad script only once hydration is done. AdSense pushes <ins> and an
+    // <iframe> straight into <body>, and if that lands mid-hydration React sees
+    // body nodes it did not render and throws a hydration mismatch (error #418)
+    // on every page. A short delay keeps the ad and the hydration from racing.
+    let timer: ReturnType<typeof setTimeout> | undefined;
     if (allowed && client && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
-      const el = document.createElement("script");
-      el.async = true;
-      el.crossOrigin = "anonymous";
-      el.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
-      document.head.appendChild(el);
+      timer = setTimeout(() => {
+        if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
+        const el = document.createElement("script");
+        el.async = true;
+        el.crossOrigin = "anonymous";
+        el.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
+        document.head.appendChild(el);
+      }, 1500);
     }
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, [tier, loading, path]);
 
   return null;
