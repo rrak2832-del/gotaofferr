@@ -45,7 +45,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/85 backdrop-blur">
       <div className="site-container flex items-center justify-between py-3 md:px-2 lg:px-4">
-        <Link to="/" className="flex items-center" aria-label="gotaofferr home">
+        <Link to="/" className="flex min-h-11 items-center" aria-label="gotaofferr home">
           <span className="text-xl font-bold tracking-tight text-foreground">gotaofferr</span>
         </Link>
 
