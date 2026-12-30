@@ -50,14 +50,25 @@ export function AdPolicy() {
     // on every page. A short delay keeps the ad and the hydration from racing.
     let timer: ReturnType<typeof setTimeout> | undefined;
     if (allowed && client && !document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
-      timer = setTimeout(() => {
+      // AdSense appends an <ins> and an <iframe> straight into <body>. React hydrates the
+      // document, so if that lands while hydration is still running React sees body nodes
+      // it did not render and throws error #418. Wait for the window load event and then
+      // an idle slot, so the ad script cannot race the hydration.
+      const inject = () => {
         if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) return;
         const el = document.createElement("script");
         el.async = true;
         el.crossOrigin = "anonymous";
         el.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
         document.head.appendChild(el);
-      }, 1500);
+      };
+      const idle = () => {
+        const w = window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+        if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(inject, { timeout: 2000 });
+        else timer = setTimeout(inject, 800);
+      };
+      if (document.readyState === "complete") idle();
+      else window.addEventListener("load", idle, { once: true });
     }
     return () => {
       if (timer) clearTimeout(timer);
