@@ -863,7 +863,7 @@ function Jobs() {
           </ul>
           <p className="tl-more">
             Every plan includes job alerts: each alert emails you new matches 3 times, every 3 days. New to
-            GotaOfferr? Read <a href="/how-it-works">how it works</a>, try the{" "}
+            GotaOfferr? Read <a href="/how-it-works" className="inline-flex min-h-[44px] items-center underline">how it works</a>, try the{" "}
             <a href="/resume-builder">resume builder</a> or see the <a href="/faq">FAQ</a>.
           </p>
         </section></>

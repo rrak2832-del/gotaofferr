@@ -62,25 +62,13 @@ export function AdPolicy() {
         el.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
         document.head.appendChild(el);
       };
-      // Same rule as DeferredThirdParty: the ad script must not touch <body> until
-      // React has hydrated, otherwise its <ins> and <iframe> break hydration.
-      const whenHydrated = () => {
-        const w = window as unknown as { __gtHydrated?: boolean; requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
-        if (w.__gtHydrated) {
-          if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(inject, { timeout: 2000 });
-          else inject();
-          return;
-        }
-        let tries = 0;
-        timer = setInterval(() => {
-          tries += 1;
-          if (w.__gtHydrated || tries > 60) {
-            clearInterval(timer);
-            inject();
-          }
-        }, 100) as unknown as ReturnType<typeof setTimeout>;
+      const idle = () => {
+        const w = window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number };
+        if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(inject, { timeout: 2000 });
+        else timer = setTimeout(inject, 800);
       };
-      whenHydrated();
+      if (document.readyState === "complete") idle();
+      else window.addEventListener("load", idle, { once: true });
     }
     return () => {
       if (timer) clearTimeout(timer);
