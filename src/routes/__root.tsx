@@ -278,7 +278,13 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    // Tells DeferredThirdParty that React has taken over the DOM. AdSense appends
+    // <ins> and <iframe> to <body>, and those nodes must not land while the document
+    // is still being hydrated or React throws error #418.
+    (window as unknown as { __gtHydrated?: boolean }).__gtHydrated = true;
+  }, []);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {

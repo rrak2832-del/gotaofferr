@@ -111,10 +111,26 @@ export function DeferredThirdParty({
           /* private mode */
         }
         if (!paid) {
-          loadScript(
-            `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`,
-            { crossorigin: "anonymous" },
-          );
+          // Wait until React has hydrated before the ad script can touch <body>.
+          const loadAds = () => {
+            loadScript(
+              `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`,
+              { crossorigin: "anonymous" },
+            );
+          };
+          const w = window as unknown as { __gtHydrated?: boolean };
+          if (w.__gtHydrated) {
+            loadAds();
+          } else {
+            let tries = 0;
+            const poll = window.setInterval(() => {
+              tries += 1;
+              if (w.__gtHydrated || tries > 40) {
+                window.clearInterval(poll);
+                loadAds();
+              }
+            }, 100);
+          }
         }
       }
     };
