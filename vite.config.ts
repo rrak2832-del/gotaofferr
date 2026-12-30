@@ -33,7 +33,6 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    client: { entry: "client" },
   },
   // Workers AI binding for the interview voice (preview test). Plan not yet verified, so the app enforces its own hard daily cap (490).
   //
