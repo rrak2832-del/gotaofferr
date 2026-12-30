@@ -266,9 +266,11 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
-        {children}
-        <Scripts />
+      <body suppressHydrationWarning>
+        <div id="app-shell">
+          {children}
+          <Scripts />
+        </div>
       </body>
     </html>
   );
