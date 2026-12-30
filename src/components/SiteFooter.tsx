@@ -81,10 +81,6 @@ export function SiteFooter() {
 }
 
 const SF_CSS = `
-@media(max-width:767px){
-.sf-a{min-height:44px}
-.sf-chips .sf-a{min-height:40px}
-}
 @font-face{font-family:"HPBric";src:url("/m/bric.ttf") format("truetype");font-weight:800;font-display:swap}
 @font-face{font-family:"HPInst";src:url("/m/inst.ttf") format("truetype");font-style:italic;font-display:swap}
 @font-face{font-family:"HPSyne";src:url("/m/syne2.ttf") format("truetype");font-weight:400 800;font-display:swap}
@@ -182,4 +178,8 @@ const SF_CSS = `
 .sf-grp{grid-template-columns:1fr 1fr 2.4fr;gap:3rem;margin-top:5rem}
 .sf-grp .sf-col:first-child{grid-column:auto}
 }
-`;
+
+@media(max-width:767px){
+.sf-a{min-height:44px}
+.sf-chips .sf-a{min-height:40px}
+}`;
