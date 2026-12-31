@@ -1311,7 +1311,7 @@ function Index() {
             <h2 data-rv className="hp-r font-display text-4xl font-bold uppercase leading-none sm:text-6xl">
               Resume examples
             </h2>
-            <Link to="/examples/resumes" className="hp-r inline-flex items-center gap-2 text-sm text-white/70 hover:text-highlight">
+            <Link to="/examples/resumes" className="hp-r inline-flex min-h-[44px] items-center gap-2 text-sm text-white/70 hover:text-highlight">
               All examples <ArrowRight className="size-4" />
             </Link>
           </div>
