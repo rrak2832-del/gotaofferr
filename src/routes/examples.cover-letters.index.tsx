@@ -106,7 +106,7 @@ function CoverLetterExamplesIndex() {
             </Link>
           </li>
           <li>
-            <Link to="/ats-resume-checker" className="hover:text-foreground">
+            <Link to="/ats-checker" className="hover:text-foreground">
               Check your resume against a job description
             </Link>
           </li>

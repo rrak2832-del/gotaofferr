@@ -107,7 +107,7 @@ function AiCoverLetterGenerator() {
           <Link to="/examples/cover-letters">See cover letter examples by role</Link>
         </Button>
         <Button asChild size="lg" variant="outline">
-          <Link to="/ats-resume-checker">Check my resume first</Link>
+          <Link to="/ats-checker">Check my resume first</Link>
         </Button>
       </div>
 

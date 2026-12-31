@@ -42,7 +42,7 @@ export function CountryGuidePage({ guide }: { guide: CountryGuide }) {
           </Link>
         </Button>
         <Button asChild size="lg" variant="outline">
-          <Link to="/ats-resume-checker">Check my current resume</Link>
+          <Link to="/ats-checker">Check my current resume</Link>
         </Button>
       </div>
 

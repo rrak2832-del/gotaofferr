@@ -252,7 +252,7 @@ function CustomResumeGuide() {
           <h2 className="font-display text-2xl font-bold text-foreground">Related reading</h2>
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>
-              <a className="underline" href="/ats-resume-checker">
+              <a className="underline" href="/ats-checker">
                 ATS resume checker
               </a>{" "}
               - see how a tracking system reads your resume.
