@@ -588,7 +588,7 @@ function Jobs() {
             {!session ? <TurnstileWidget onToken={setCaptchaToken} className="mt-5 flex justify-start" /> : null}
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
               <label className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Switch checked={remoteOnly} onCheckedChange={setRemoteOnly} />
+                <Switch aria-label="Remote only" checked={remoteOnly} onCheckedChange={setRemoteOnly} />
                 Remote only
               </label>
               {outOfSearches ? (
@@ -642,7 +642,7 @@ function Jobs() {
 
             <div className="mt-5 flex flex-wrap items-end gap-5">
               <label className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Switch checked={alertOn} onCheckedChange={setAlertOn} />
+                <Switch aria-label="Email me every 3 days" checked={alertOn} onCheckedChange={setAlertOn} />
                 Email me every 3 days
               </label>
               <div>
